@@ -39,7 +39,7 @@ build/
 ### Mac OS ###
 .DS_Store
 ### Automation output ###
-reports/
-logs/
-downloads/
-test-output/
+/reports/
+/logs/
+/downloads/
+/test-output/
