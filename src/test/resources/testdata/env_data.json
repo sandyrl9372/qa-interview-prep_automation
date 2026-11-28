@@ -1,0 +1,12 @@
+{
+  "local": {
+    "url": "http://localhost:5173",
+    "username": "",
+    "password": ""
+  },
+  "qa": {
+    "url": "https://qa-interview-prep-pink.vercel.app",
+    "username": "",
+    "password": ""
+  }
+}

@@ -1,0 +1,4 @@
+[
+  { "testCaseId": "TC_036", "description": "Mobile 375x812", "run": "Y", "width": 375, "height": 812, "mobile": true },
+  { "testCaseId": "TC_037", "description": "Tablet 768x1024", "run": "Y", "width": 768, "height": 1024, "mobile": true }
+]

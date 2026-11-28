@@ -1,0 +1,14 @@
+[
+  {"testCaseId": "FC_01", "description": "Selenium", "run": "Y", "topic": "Selenium", "totalCards": 7, "firstQuestion": "What is Selenium WebDriver?", "firstAnswerStartsWith": "An open-source tool and W3C-standard API"},
+  {"testCaseId": "FC_02", "description": "Playwright", "run": "Y", "topic": "Playwright", "totalCards": 7, "firstQuestion": "What is Playwright and how does it differ from Selenium?", "firstAnswerStartsWith": "A Microsoft framework for automating Chr"},
+  {"testCaseId": "FC_03", "description": "Cypress", "run": "Y", "topic": "Cypress", "totalCards": 7, "firstQuestion": "How is Cypress architecturally different from Selenium?", "firstAnswerStartsWith": "Cypress runs inside the browser in the s"},
+  {"testCaseId": "FC_04", "description": "Cucumber", "run": "Y", "topic": "Cucumber", "totalCards": 7, "firstQuestion": "What is BDD and where does Cucumber fit in?", "firstAnswerStartsWith": "Behaviour-Driven Development describes b"},
+  {"testCaseId": "FC_05", "description": "Java", "run": "Y", "topic": "Java", "totalCards": 7, "firstQuestion": "What are the four pillars of OOP?", "firstAnswerStartsWith": "Encapsulation (hide data behind methods)"},
+  {"testCaseId": "FC_06", "description": "JavaScript", "run": "Y", "topic": "JavaScript", "totalCards": 7, "firstQuestion": "var vs let vs const?", "firstAnswerStartsWith": "var is function-scoped and hoisted (init"},
+  {"testCaseId": "FC_07", "description": "TypeScript", "run": "Y", "topic": "TypeScript", "totalCards": 7, "firstQuestion": "What is TypeScript and why use it for test automation?", "firstAnswerStartsWith": "A typed superset of JavaScript that comp"},
+  {"testCaseId": "FC_08", "description": "API Testing", "run": "Y", "topic": "API Testing", "totalCards": 7, "firstQuestion": "What are the common HTTP methods?", "firstAnswerStartsWith": "GET (read), POST (create), PUT (replace)"},
+  {"testCaseId": "FC_09", "description": "TestNG", "run": "Y", "topic": "TestNG", "totalCards": 7, "firstQuestion": "What is TestNG?", "firstAnswerStartsWith": "A Java testing framework inspired by JUn"},
+  {"testCaseId": "FC_10", "description": "Maven", "run": "Y", "topic": "Maven", "totalCards": 7, "firstQuestion": "What is Maven?", "firstAnswerStartsWith": "A build and dependency management tool f"},
+  {"testCaseId": "FC_11", "description": "Git & GitHub", "run": "Y", "topic": "Git & GitHub", "totalCards": 7, "firstQuestion": "Git vs GitHub?", "firstAnswerStartsWith": "Git is a distributed version control too"},
+  {"testCaseId": "FC_12", "description": "SQL", "run": "Y", "topic": "SQL", "totalCards": 7, "firstQuestion": "What are the types of JOIN?", "firstAnswerStartsWith": "INNER JOIN (only matching rows), LEFT JO"}
+]

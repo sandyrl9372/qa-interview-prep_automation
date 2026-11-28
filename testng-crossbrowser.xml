@@ -1,0 +1,52 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Cross-browser suite (TC_038): the Chrome, Firefox and Edge <test> blocks run in parallel.
+  suite.parallel.locked=true keeps parallel="tests" from this file (config parallel.mode is not applied);
+  parallel.enabled=false in config still makes everything run one by one.
+  Run: mvn test -DsuiteXmlFile=testng-crossbrowser.xml        (only smoke: add -Dgroups=smoke)
+-->
+<suite name="QA Interview Prep Cross-Browser Suite" parallel="tests" thread-count="3">
+    <parameter name="suite.parallel.locked" value="true"/>
+
+    <test name="Chrome">
+        <parameter name="browser" value="chrome"/>
+197121
+        <classes>
+            <class name="org.sandyrl9372.tests.HomePageTest"/>
+            <class name="org.sandyrl9372.tests.FlashcardTest"/>
+            <class name="org.sandyrl9372.tests.ProgressTest"/>
+            <class name="org.sandyrl9372.tests.ResultsTest"/>
+            <class name="org.sandyrl9372.tests.ResetProgressTest"/>
+            <class name="org.sandyrl9372.tests.NavigationTest"/>
+            <class name="org.sandyrl9372.tests.ResponsiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Firefox">
+        <parameter name="browser" value="firefox"/>
+197121
+        <classes>
+            <class name="org.sandyrl9372.tests.HomePageTest"/>
+            <class name="org.sandyrl9372.tests.FlashcardTest"/>
+            <class name="org.sandyrl9372.tests.ProgressTest"/>
+            <class name="org.sandyrl9372.tests.ResultsTest"/>
+            <class name="org.sandyrl9372.tests.ResetProgressTest"/>
+            <class name="org.sandyrl9372.tests.NavigationTest"/>
+            <class name="org.sandyrl9372.tests.ResponsiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Edge">
+        <parameter name="browser" value="edge"/>
+197121
+        <classes>
+            <class name="org.sandyrl9372.tests.HomePageTest"/>
+            <class name="org.sandyrl9372.tests.FlashcardTest"/>
+            <class name="org.sandyrl9372.tests.ProgressTest"/>
+            <class name="org.sandyrl9372.tests.ResultsTest"/>
+            <class name="org.sandyrl9372.tests.ResetProgressTest"/>
+            <class name="org.sandyrl9372.tests.NavigationTest"/>
+            <class name="org.sandyrl9372.tests.ResponsiveTest"/>
+        </classes>
+    </test>
+</suite>

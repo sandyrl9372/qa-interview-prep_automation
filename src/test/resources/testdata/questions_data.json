@@ -1,0 +1,434 @@
+[
+  {
+    "testCaseId": "QA_01",
+    "description": "Selenium",
+    "run": "Y",
+    "topic": "Selenium",
+    "cards": [
+      {
+        "question": "What is Selenium WebDriver?",
+        "answer": "An open-source tool and W3C-standard API for automating real browsers. Your test code sends commands through a browser-specific driver (ChromeDriver, GeckoDriver, etc.) which controls the browser."
+      },
+      {
+        "question": "What locator strategies does Selenium support?",
+        "answer": "id, name, className, tagName, linkText, partialLinkText, cssSelector and xpath. Prefer id or CSS; use XPath when you need to navigate by text or to parent elements."
+      },
+      {
+        "question": "Implicit wait vs explicit wait vs fluent wait?",
+        "answer": "Implicit: a global timeout applied to every findElement. Explicit (WebDriverWait + ExpectedConditions): waits for a specific condition on a specific element. Fluent: an explicit wait with custom polling interval and ignored exceptions. Avoid mixing implicit and explicit waits."
+      },
+      {
+        "question": "What is the Page Object Model (POM)?",
+        "answer": "A design pattern where each page (or component) is a class that holds its locators and actions. Tests call methods like loginPage.login(user, pass) instead of raw locators, which reduces duplication and makes UI changes easy to fix in one place."
+      },
+      {
+        "question": "What causes StaleElementReferenceException and how do you fix it?",
+        "answer": "The element you hold a reference to was removed or re-rendered in the DOM. Fix it by locating the element again right before using it, or waiting for the page to settle with an explicit wait."
+      },
+      {
+        "question": "How do you handle multiple windows or tabs?",
+        "answer": "Use driver.getWindowHandles() to get all handles, then driver.switchTo().window(handle) to switch. Save the original handle with getWindowHandle() so you can switch back."
+      },
+      {
+        "question": "What is Selenium Grid?",
+        "answer": "A hub/node setup that runs tests on remote machines in parallel across different browsers and operating systems. You point RemoteWebDriver at the grid URL."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_02",
+    "description": "Playwright",
+    "run": "Y",
+    "topic": "Playwright",
+    "cards": [
+      {
+        "question": "What is Playwright and how does it differ from Selenium?",
+        "answer": "A Microsoft framework for automating Chromium, Firefox and WebKit. It talks to browsers over a direct protocol (not WebDriver), has built-in auto-waiting, network interception, tracing, and its own test runner."
+      },
+      {
+        "question": "What is auto-waiting in Playwright?",
+        "answer": "Before an action like click(), Playwright automatically waits until the element is attached, visible, stable, enabled and able to receive events. This removes most manual waits and flakiness."
+      },
+      {
+        "question": "What are locators and why are they preferred over element handles?",
+        "answer": "Locators (page.getByRole, getByText, getByTestId, locator()) are lazy and re-resolve the element every time they are used, so they are resilient to re-renders. Element handles point to one fixed DOM node and can go stale."
+      },
+      {
+        "question": "What is a browser context?",
+        "answer": "An isolated, incognito-like session inside one browser instance with its own cookies and storage. Each test gets a fresh context, which is fast and keeps tests independent."
+      },
+      {
+        "question": "How do you mock or intercept network requests?",
+        "answer": "Use page.route(urlPattern, handler). In the handler you can route.fulfill() with fake data, route.abort(), or route.continue() with modified request details."
+      },
+      {
+        "question": "What is the Trace Viewer?",
+        "answer": "A tool that records a test run (actions, DOM snapshots, network, console) into a trace file. Open it with npx playwright show-trace to step through a failure visually."
+      },
+      {
+        "question": "How do you reuse a logged-in state across tests?",
+        "answer": "Log in once in a setup project, save it with context.storageState({ path }), and configure tests to load that storageState so they start already authenticated."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_03",
+    "description": "Cypress",
+    "run": "Y",
+    "topic": "Cypress",
+    "cards": [
+      {
+        "question": "How is Cypress architecturally different from Selenium?",
+        "answer": "Cypress runs inside the browser in the same run loop as your app, giving it direct access to the DOM, network and window. Selenium drives the browser from outside via WebDriver."
+      },
+      {
+        "question": "Why can't you use async/await with Cypress commands?",
+        "answer": "Cypress commands are not promises. They are queued and run later in order. You chain them and use .then() to work with yielded values."
+      },
+      {
+        "question": "What is cy.intercept() used for?",
+        "answer": "To spy on or stub network requests. You can wait for a request with an alias (cy.wait('@getUsers')), assert on it, or return fixture data instead of hitting the real server."
+      },
+      {
+        "question": "What are fixtures in Cypress?",
+        "answer": "Static test data files (usually JSON) in the cypress/fixtures folder, loaded with cy.fixture() or used in cy.intercept() responses."
+      },
+      {
+        "question": "What are custom commands?",
+        "answer": "Reusable actions added with Cypress.Commands.add('login', ...) in support/commands, then called like cy.login(). Useful for repeated flows like logging in."
+      },
+      {
+        "question": "How does retry-ability work in Cypress?",
+        "answer": "Queries like cy.get() and assertions chained with .should() are retried automatically until they pass or the timeout (default 4s) expires. Actions like .click() are not retried."
+      },
+      {
+        "question": "What are some known limitations of Cypress?",
+        "answer": "Historically limited multi-tab and multi-origin support (cy.origin helps now), no native mobile apps, JavaScript/TypeScript only, and no Safari (only experimental WebKit)."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_04",
+    "description": "Cucumber",
+    "run": "Y",
+    "topic": "Cucumber",
+    "cards": [
+      {
+        "question": "What is BDD and where does Cucumber fit in?",
+        "answer": "Behaviour-Driven Development describes behaviour in plain language that business, dev and QA agree on. Cucumber executes those plain-language scenarios (written in Gherkin) as automated tests."
+      },
+      {
+        "question": "What are the main Gherkin keywords?",
+        "answer": "Feature, Scenario, Given (precondition), When (action), Then (expected outcome), And/But, Background, Scenario Outline with Examples, and tags like @smoke."
+      },
+      {
+        "question": "What is a step definition?",
+        "answer": "Code that is matched to a Gherkin step via a Cucumber Expression or regex, e.g. @Given(\"the user is on the login page\"). It performs the actual automation."
+      },
+      {
+        "question": "Scenario vs Scenario Outline?",
+        "answer": "A Scenario runs once. A Scenario Outline is a template with <placeholders> that runs once per row in its Examples table — data-driven testing."
+      },
+      {
+        "question": "What is Background used for?",
+        "answer": "Steps that run before every scenario in a feature file, e.g. 'Given the user is logged in'. Keeps scenarios short and avoids repetition."
+      },
+      {
+        "question": "What are hooks in Cucumber?",
+        "answer": "@Before and @After (and @BeforeStep/@AfterStep) methods that run around each scenario — used for setup like launching the browser and teardown like taking a screenshot on failure."
+      },
+      {
+        "question": "How do you run only specific scenarios?",
+        "answer": "Tag them (e.g. @smoke) and filter with tags in the runner, e.g. tags = \"@smoke and not @wip\" in @CucumberOptions or via the cucumber.filter.tags property."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_05",
+    "description": "Java",
+    "run": "Y",
+    "topic": "Java",
+    "cards": [
+      {
+        "question": "What are the four pillars of OOP?",
+        "answer": "Encapsulation (hide data behind methods), Inheritance (reuse via extends), Polymorphism (one interface, many forms — overloading and overriding), and Abstraction (expose what, hide how — abstract classes and interfaces)."
+      },
+      {
+        "question": "Overloading vs overriding?",
+        "answer": "Overloading: same method name, different parameters, in the same class — resolved at compile time. Overriding: subclass redefines a parent method with the same signature — resolved at runtime."
+      },
+      {
+        "question": "== vs .equals()?",
+        "answer": "== compares references (same object in memory) for objects. .equals() compares content/value, as defined by the class. Always use .equals() for Strings."
+      },
+      {
+        "question": "Why is String immutable, and when do you use StringBuilder?",
+        "answer": "Immutability makes Strings thread-safe, cacheable in the string pool and safe as map keys. Use StringBuilder when building or modifying strings in loops to avoid creating many objects."
+      },
+      {
+        "question": "Checked vs unchecked exceptions?",
+        "answer": "Checked exceptions (e.g. IOException) must be caught or declared with throws — checked at compile time. Unchecked (RuntimeException subclasses like NullPointerException) do not need to be declared."
+      },
+      {
+        "question": "ArrayList vs LinkedList vs HashMap?",
+        "answer": "ArrayList: fast random access by index. LinkedList: fast insert/remove at the ends. HashMap: key-value pairs with fast lookup by key, no guaranteed order."
+      },
+      {
+        "question": "Abstract class vs interface?",
+        "answer": "An abstract class can have state, constructors and both abstract and concrete methods; a class can extend only one. An interface defines a contract (can have default/static methods, no instance state); a class can implement many."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_06",
+    "description": "JavaScript",
+    "run": "Y",
+    "topic": "JavaScript",
+    "cards": [
+      {
+        "question": "var vs let vs const?",
+        "answer": "var is function-scoped and hoisted (initialized as undefined). let and const are block-scoped and in the temporal dead zone until declared. const cannot be reassigned, but objects it points to can still be mutated."
+      },
+      {
+        "question": "== vs ===?",
+        "answer": "== compares after type coercion ('5' == 5 is true). === compares value and type with no coercion ('5' === 5 is false). Prefer ===."
+      },
+      {
+        "question": "What is a closure?",
+        "answer": "A function that remembers variables from the scope where it was created, even after that outer function has returned."
+      },
+      {
+        "question": "What is a Promise and what does async/await do?",
+        "answer": "A Promise represents a value that will be available later (pending, fulfilled or rejected). async/await is syntax on top of Promises that lets you write asynchronous code that reads top to bottom; use try/catch for errors."
+      },
+      {
+        "question": "What is the event loop?",
+        "answer": "JavaScript is single-threaded. The event loop runs the call stack, then microtasks (Promise callbacks), then the next macrotask (setTimeout, I/O). This is why a resolved Promise runs before a setTimeout(0)."
+      },
+      {
+        "question": "null vs undefined?",
+        "answer": "undefined means a variable was declared but not assigned (or a missing property). null is an intentional 'no value' assigned by the programmer. typeof null is 'object' (a historical quirk)."
+      },
+      {
+        "question": "What do map, filter and reduce do?",
+        "answer": "map transforms every element into a new array. filter returns a new array of elements that pass a test. reduce folds the array into a single value using an accumulator."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_07",
+    "description": "TypeScript",
+    "run": "Y",
+    "topic": "TypeScript",
+    "cards": [
+      {
+        "question": "What is TypeScript and why use it for test automation?",
+        "answer": "A typed superset of JavaScript that compiles to JS. Types catch mistakes before runtime, give better autocomplete, and make page objects and API models safer to refactor."
+      },
+      {
+        "question": "interface vs type alias?",
+        "answer": "Both describe object shapes. Interfaces can be extended and merged (declaration merging). Type aliases can also describe unions, tuples and primitives. For plain object shapes either works."
+      },
+      {
+        "question": "any vs unknown?",
+        "answer": "any turns off type checking entirely. unknown accepts any value but forces you to narrow it (typeof, instanceof) before using it — the safer choice."
+      },
+      {
+        "question": "What are generics?",
+        "answer": "Type parameters that let a function or class work with many types while keeping type safety, e.g. function first<T>(items: T[]): T."
+      },
+      {
+        "question": "What are union types and type narrowing?",
+        "answer": "A union like string | number means the value can be either. Narrowing uses checks (typeof x === 'string', 'in', instanceof, discriminant fields) so TypeScript knows the exact type inside a branch."
+      },
+      {
+        "question": "Name some built-in utility types.",
+        "answer": "Partial<T> (all optional), Required<T>, Readonly<T>, Pick<T, K>, Omit<T, K>, Record<K, V>, and ReturnType<F>."
+      },
+      {
+        "question": "What do the ? and ! operators mean?",
+        "answer": "prop?: string marks an optional property; obj?.prop is optional chaining (stops if obj is null/undefined). value! is the non-null assertion — telling the compiler 'trust me, this is not null'. Use ! sparingly."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_08",
+    "description": "API Testing",
+    "run": "Y",
+    "topic": "API Testing",
+    "cards": [
+      {
+        "question": "What are the common HTTP methods?",
+        "answer": "GET (read), POST (create), PUT (replace), PATCH (partial update), DELETE (remove). Also HEAD and OPTIONS."
+      },
+      {
+        "question": "What do the status code ranges mean?",
+        "answer": "2xx success (200 OK, 201 Created, 204 No Content), 3xx redirect, 4xx client error (400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found), 5xx server error (500, 502, 503)."
+      },
+      {
+        "question": "PUT vs PATCH?",
+        "answer": "PUT replaces the whole resource with the payload you send. PATCH updates only the fields you send."
+      },
+      {
+        "question": "What is idempotency?",
+        "answer": "Making the same request multiple times has the same effect as making it once. GET, PUT and DELETE are idempotent; POST is not."
+      },
+      {
+        "question": "401 vs 403?",
+        "answer": "401 Unauthorized: you are not authenticated (missing or invalid credentials). 403 Forbidden: you are authenticated but not allowed to access this resource."
+      },
+      {
+        "question": "What would you validate in an API test?",
+        "answer": "Status code, response body values, JSON schema, headers (content-type), response time, error messages for bad input, auth rules, and side effects (e.g. the record really exists after POST)."
+      },
+      {
+        "question": "What tools are used for API testing?",
+        "answer": "Postman (manual and collections, Newman for CLI), REST Assured (Java), Playwright's request context, SuperTest/axios (JS), and Karate."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_09",
+    "description": "TestNG",
+    "run": "Y",
+    "topic": "TestNG",
+    "cards": [
+      {
+        "question": "What is TestNG?",
+        "answer": "A Java testing framework inspired by JUnit, with extra features: annotations for setup/teardown at many levels, groups, priorities, dependencies, data providers, parallel runs and XML suite configuration."
+      },
+      {
+        "question": "What is the execution order of TestNG annotations?",
+        "answer": "@BeforeSuite → @BeforeTest → @BeforeClass → @BeforeMethod → @Test → @AfterMethod → @AfterClass → @AfterTest → @AfterSuite."
+      },
+      {
+        "question": "What is a @DataProvider?",
+        "answer": "A method that returns Object[][] (or Iterator<Object[]>) of test data. A @Test with dataProvider = \"name\" runs once per row — data-driven testing."
+      },
+      {
+        "question": "Hard assert vs soft assert?",
+        "answer": "Assert (hard) stops the test at the first failure. SoftAssert collects failures and continues; you must call softAssert.assertAll() at the end to report them."
+      },
+      {
+        "question": "What is testng.xml used for?",
+        "answer": "Defining suites and tests: which classes/packages/groups to run, parameters, listeners, and parallel settings (parallel=\"methods\" thread-count=\"4\")."
+      },
+      {
+        "question": "What are priority, dependsOnMethods and groups?",
+        "answer": "priority sets run order (lower runs first). dependsOnMethods skips a test if the method it depends on fails. groups tag tests (e.g. smoke, regression) so you can include or exclude them."
+      },
+      {
+        "question": "What are listeners in TestNG?",
+        "answer": "Classes implementing interfaces like ITestListener that react to events (onTestFailure, onTestSuccess) — commonly used to take screenshots on failure or plug in reporting like Extent Reports."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_10",
+    "description": "Maven",
+    "run": "Y",
+    "topic": "Maven",
+    "cards": [
+      {
+        "question": "What is Maven?",
+        "answer": "A build and dependency management tool for Java. It downloads libraries, compiles code, runs tests and packages the project based on the pom.xml."
+      },
+      {
+        "question": "What is pom.xml?",
+        "answer": "The Project Object Model file: project coordinates (groupId, artifactId, version), dependencies, plugins and build configuration."
+      },
+      {
+        "question": "What are the main phases of the default lifecycle?",
+        "answer": "validate → compile → test → package → verify → install → deploy. Running a phase runs every phase before it."
+      },
+      {
+        "question": "What are dependency scopes?",
+        "answer": "compile (default, everywhere), test (only for tests — e.g. TestNG, Selenium in a test project), provided (supplied at runtime by the container), runtime, and system."
+      },
+      {
+        "question": "What are the Surefire and Failsafe plugins?",
+        "answer": "Surefire runs unit tests in the test phase (and can point at a testng.xml). Failsafe runs integration tests in integration-test/verify so failures do not stop teardown."
+      },
+      {
+        "question": "What is the local repository (.m2)?",
+        "answer": "A folder (~/.m2/repository) where Maven caches downloaded dependencies so they are not downloaded again. Dependencies come from Maven Central or company repositories."
+      },
+      {
+        "question": "How do you run tests from the command line?",
+        "answer": "mvn test runs all tests. mvn clean test cleans first. Run one class with mvn test -Dtest=LoginTest, and pass values with -Dbrowser=chrome."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_11",
+    "description": "Git & GitHub",
+    "run": "Y",
+    "topic": "Git & GitHub",
+    "cards": [
+      {
+        "question": "Git vs GitHub?",
+        "answer": "Git is a distributed version control tool that runs locally. GitHub is a hosting service for Git repositories that adds pull requests, code review, issues and CI (GitHub Actions)."
+      },
+      {
+        "question": "What are the three areas in Git?",
+        "answer": "Working directory (your files), staging area/index (git add), and the repository (git commit). git status shows what is in each."
+      },
+      {
+        "question": "git fetch vs git pull?",
+        "answer": "fetch downloads remote changes without changing your branch. pull = fetch + merge (or rebase) into your current branch."
+      },
+      {
+        "question": "merge vs rebase?",
+        "answer": "merge combines branches with a merge commit and keeps history as it happened. rebase replays your commits on top of another branch for a linear history — do not rebase commits others have already pulled."
+      },
+      {
+        "question": "How do you resolve a merge conflict?",
+        "answer": "Open the conflicted files, choose the correct code between the <<<<<<< ======= >>>>>>> markers, remove the markers, git add the files, then commit (or git rebase --continue)."
+      },
+      {
+        "question": "What is a pull request?",
+        "answer": "A GitHub request to merge one branch into another. It shows the diff, lets teammates review and comment, and runs CI checks before merging."
+      },
+      {
+        "question": "What do git stash and git revert do?",
+        "answer": "git stash temporarily shelves uncommitted changes so you can switch branches (git stash pop brings them back). git revert creates a new commit that undoes an earlier commit — safe for shared history."
+      }
+    ]
+  },
+  {
+    "testCaseId": "QA_12",
+    "description": "SQL",
+    "run": "Y",
+    "topic": "SQL",
+    "cards": [
+      {
+        "question": "What are the types of JOIN?",
+        "answer": "INNER JOIN (only matching rows), LEFT JOIN (all left rows + matches), RIGHT JOIN (all right rows + matches), FULL OUTER JOIN (all rows from both), CROSS JOIN (every combination)."
+      },
+      {
+        "question": "WHERE vs HAVING?",
+        "answer": "WHERE filters rows before grouping. HAVING filters groups after GROUP BY, so it can use aggregates like COUNT(*) > 5."
+      },
+      {
+        "question": "DELETE vs TRUNCATE vs DROP?",
+        "answer": "DELETE removes selected rows (can use WHERE, can be rolled back). TRUNCATE removes all rows quickly, keeps the table structure. DROP removes the whole table, structure included."
+      },
+      {
+        "question": "Primary key vs foreign key?",
+        "answer": "A primary key uniquely identifies each row and cannot be NULL. A foreign key is a column that references the primary key of another table to link them."
+      },
+      {
+        "question": "How do you find the second highest salary?",
+        "answer": "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees); — or use DENSE_RANK() OVER (ORDER BY salary DESC) and pick rank 2."
+      },
+      {
+        "question": "How do you find duplicate records?",
+        "answer": "SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;"
+      },
+      {
+        "question": "How do testers use SQL?",
+        "answer": "To verify that UI or API actions saved the correct data, set up and clean test data, check data integrity after migrations, and investigate bugs at the database level."
+      }
+    ]
+  }
+]

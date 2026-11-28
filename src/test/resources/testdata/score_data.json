@@ -1,0 +1,9 @@
+[
+  { "testCaseId": "SC_01", "description": "0 of 7 known = 0%",               "run": "Y", "topic": "Selenium",   "firstRoundKnown": -1, "knownCount": 0, "expectedScore": "0 / 7", "expectedPercent": 0 },
+  { "testCaseId": "SC_02", "description": "7 of 7 known = 100%",             "run": "Y", "topic": "Playwright", "firstRoundKnown": -1, "knownCount": 7, "expectedScore": "7 / 7", "expectedPercent": 100 },
+  { "testCaseId": "SC_03", "description": "Half known (2 of 4 practice cards) = 50%", "run": "Y", "topic": "Cypress", "firstRoundKnown": 3, "knownCount": 2, "expectedScore": "2 / 4", "expectedPercent": 50 },
+  { "testCaseId": "SC_04", "description": "1 of 3 rounds down to 33%",       "run": "Y", "topic": "Java",       "firstRoundKnown": 4,  "knownCount": 1, "expectedScore": "1 / 3", "expectedPercent": 33 },
+  { "testCaseId": "SC_05", "description": "2 of 3 rounds up to 67%",         "run": "Y", "topic": "TypeScript", "firstRoundKnown": 4,  "knownCount": 2, "expectedScore": "2 / 3", "expectedPercent": 67 },
+  { "testCaseId": "SC_06", "description": "1 of 7 rounds down to 14%",       "run": "Y", "topic": "Maven",      "firstRoundKnown": -1, "knownCount": 1, "expectedScore": "1 / 7", "expectedPercent": 14 },
+  { "testCaseId": "SC_07", "description": "6 of 7 rounds up to 86%",         "run": "Y", "topic": "SQL",        "firstRoundKnown": -1, "knownCount": 6, "expectedScore": "6 / 7", "expectedPercent": 86 }
+]

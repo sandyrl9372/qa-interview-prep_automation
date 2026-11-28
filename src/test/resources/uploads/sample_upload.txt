@@ -1,0 +1,1 @@
+Sample file for file-upload tests. WebDriverUtils.uploadFile(element, "sample_upload.txt", "File input") builds the full path from upload.dir.

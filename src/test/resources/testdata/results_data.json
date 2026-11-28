@@ -1,0 +1,7 @@
+[
+  { "testCaseId": "RES_01", "description": "All known",       "run": "Y", "topic": "Selenium", "knownCount": 7, "expectedScore": "7 / 7", "expectedPercent": 100, "expectedMissedCount": 0 },
+  { "testCaseId": "RES_02", "description": "Five known",      "run": "Y", "topic": "TestNG",   "knownCount": 5, "expectedScore": "5 / 7", "expectedPercent": 71,  "expectedMissedCount": 2 },
+  { "testCaseId": "RES_03", "description": "Three known",     "run": "Y", "topic": "Maven",    "knownCount": 3, "expectedScore": "3 / 7", "expectedPercent": 43,  "expectedMissedCount": 4 },
+  { "testCaseId": "RES_04", "description": "None known",      "run": "Y", "topic": "Cypress",  "knownCount": 0, "expectedScore": "0 / 7", "expectedPercent": 0,   "expectedMissedCount": 7 },
+  { "testCaseId": "RES_05", "description": "Disabled sample", "run": "N", "topic": "SQL",      "knownCount": 1, "expectedScore": "1 / 7", "expectedPercent": 14,  "expectedMissedCount": 6 }
+]

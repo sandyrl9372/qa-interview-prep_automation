@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Log4j2 configuration.
+  - A new log file is created for every execution: logs/automation_<timestamp>.log
+  - %X{testName} prints the running test name on every line (set by TestListener)
+  - The framework log level is applied at runtime from log.level in config.properties
+-->
+<Configuration status="WARN">
+    <Properties>
+        <Property name="logDir">${sys:logs.dir:-logs}</Property>
+        <Property name="pattern">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] [%equals{%X{testName}}{}{-}] %c{1} - %msg%n%throwable</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${pattern}"/>
+        </Console>
+        <File name="ExecutionFile" fileName="${logDir}/automation_${date:dd-MM-yyyy_HH-mm-ss}.log" append="false">
+            <PatternLayout pattern="${pattern}"/>
+        </File>
+    </Appenders>
+
+    <Loggers>
+        <!-- Framework logger; level is overridden at runtime from config (log.level) -->
+        <Logger name="org.sandyrl9372" level="${sys:log.level:-INFO}" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="ExecutionFile"/>
+        </Logger>
+        <!-- Third-party libraries: warnings only -->
+        <Root level="WARN">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="ExecutionFile"/>
+        </Root>
+    </Loggers>
+</Configuration>

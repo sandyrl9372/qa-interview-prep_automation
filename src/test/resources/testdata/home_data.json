@@ -1,0 +1,27 @@
+[
+  {
+    "testCaseId": "HOME_01",
+    "description": "Home screen content",
+    "run": "Y",
+    "pageTitle": "Tester Interview Prep",
+    "heading": "Tester Interview Prep",
+    "subtitle": "Pick a topic to start practicing.",
+    "cardsPerTopic": 7,
+    "topics": [
+      "Selenium",
+      "Playwright",
+      "Cypress",
+      "Cucumber",
+      "Java",
+      "JavaScript",
+      "TypeScript",
+      "API Testing",
+      "TestNG",
+      "Maven",
+      "Git & GitHub",
+      "SQL"
+    ],
+    "maxPageLoadMs": 3000,
+    "unknownPath": "/abc-not-found"
+  }
+]

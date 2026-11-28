@@ -1,0 +1,21 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Main suite. Parallel mode and thread count come from config.properties
+  (parallel.enabled / parallel.mode / parallel.thread.count) and are applied at runtime
+  by SuiteListener, so this file does not need editing.
+  Listeners are registered automatically through META-INF/services/org.testng.ITestNGListener.
+-->
+<suite name="QA Interview Prep Suite" parallel="methods" thread-count="3">
+    <test name="QA Interview Prep Tests">
+197121
+        <classes>
+            <class name="org.sandyrl9372.tests.HomePageTest"/>
+            <class name="org.sandyrl9372.tests.FlashcardTest"/>
+            <class name="org.sandyrl9372.tests.ProgressTest"/>
+            <class name="org.sandyrl9372.tests.ResultsTest"/>
+            <class name="org.sandyrl9372.tests.ResetProgressTest"/>
+            <class name="org.sandyrl9372.tests.NavigationTest"/>
+            <class name="org.sandyrl9372.tests.ResponsiveTest"/>
+        </classes>
+    </test>
+</suite>
