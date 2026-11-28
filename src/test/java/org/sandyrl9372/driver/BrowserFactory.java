@@ -87,6 +87,7 @@ public final class BrowserFactory {
                     o.addArguments("--incognito");
                 }
                 o.addArguments("--disable-notifications", "--remote-allow-origins=*");
+                o.addArguments(ciArguments());
                 o.setExperimentalOption("prefs", downloadPrefs(downloadDir));
                 yield o;
             }
@@ -99,6 +100,7 @@ public final class BrowserFactory {
                     o.addArguments("--inprivate");
                 }
                 o.addArguments("--disable-notifications");
+                o.addArguments(ciArguments());
                 o.setExperimentalOption("prefs", downloadPrefs(downloadDir));
                 yield o;
             }
@@ -119,6 +121,15 @@ public final class BrowserFactory {
                 yield o;
             }
         };
+    }
+
+    // extra Chromium flags for Linux CI runners (GitHub Actions sets CI=true); none locally
+    private static java.util.List<String> ciArguments() {
+        if (System.getenv("CI") == null) {
+            return java.util.List.of();
+        }
+        log.debug("CI detected: adding --no-sandbox and --disable-dev-shm-usage");
+        return java.util.List.of("--no-sandbox", "--disable-dev-shm-usage");
     }
 
     // Chromium download preferences

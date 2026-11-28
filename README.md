@@ -30,6 +30,12 @@ mvn clean test -Dremote.enabled=true -Dremote.grid.url=http://localhost:4444   #
 
 Any key in `src/test/resources/config/config.properties` can be overridden with `-Dkey=value`.
 
+## CI (GitHub Actions)
+`.github/workflows/tests.yml` runs the suite headless on Chrome against `qa` on every push and pull request.
+The Extent report, PDF, screenshots and log are uploaded as the **test-report-&lt;run&gt;** artifact
+(download it from the run's Summary page). Use **Actions → UI Tests → Run workflow** to pick another
+suite (e.g. `testng-crossbrowser.xml`), browser or group (e.g. `smoke`).
+
 ## Output
 | What | Where |
 |---|---|
