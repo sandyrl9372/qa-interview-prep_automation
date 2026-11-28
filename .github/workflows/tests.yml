@@ -54,6 +54,24 @@ jobs:
           -Dbrowser=${{ inputs.browser || 'chrome' }}
           ${{ inputs.groups && format('-Dgroups={0}', inputs.groups) || '' }}
 
+      - name: Show failed tests
+        if: failure()
+        shell: python
+        run: |
+          import glob, xml.etree.ElementTree as ET
+          failed = 0
+          for path in glob.glob("target/surefire-reports/testng-results.xml"):
+              for m in ET.parse(path).iter("test-method"):
+                  if m.get("status") != "FAIL":
+                      continue
+                  exc = m.find("exception")
+                  msg = "no message" if exc is None else (exc.findtext("message") or exc.get("class") or "").strip()
+                  msg = " ".join(msg.split())[:600].replace("%", "%25").replace("\r", "").replace("\n", " ")
+                  title = (m.get("description") or m.get("name")).replace(",", " ").replace(":", " -")
+                  print(f"::error title={title}::{m.get('name')}: {msg}")
+                  failed += 1
+          print(f"{failed} failed test method run(s)")
+
       - name: Upload Extent/PDF report, screenshots and log
         if: always()
         uses: actions/upload-artifact@v7
