@@ -5,16 +5,11 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      suite:
-        description: "TestNG suite file"
-        type: choice
-        options: [testng.xml, testng-crossbrowser.xml]
-        default: testng.xml
       browser:
-        description: "Browser (testng.xml only)"
+        description: "Browser(s) to run on"
         type: choice
-        options: [chrome, firefox, edge]
-        default: chrome
+        options: [all, chrome, firefox, edge]
+        default: all
       groups:
         description: "TestNG groups to run, e.g. smoke (empty = all)"
         type: string
@@ -31,8 +26,15 @@ concurrency:
 
 jobs:
   test:
+    name: Tests (${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      # let every browser finish even if one fails
+      fail-fast: false
+      matrix:
+        # push / pull_request: all three; manual run: the chosen one (or all)
+        browser: ${{ fromJSON((!inputs.browser || inputs.browser == 'all') && '["chrome","firefox","edge"]' || format('["{0}"]', inputs.browser)) }}
 
     steps:
       - name: Check out code
@@ -50,8 +52,7 @@ jobs:
           mvn -B clean test
           -Dheadless=true
           -Denv=${{ inputs.env || 'qa' }}
-          -DsuiteXmlFile=${{ inputs.suite || 'testng.xml' }}
-          -Dbrowser=${{ inputs.browser || 'chrome' }}
+          -Dbrowser=${{ matrix.browser }}
           ${{ inputs.groups && format('-Dgroups={0}', inputs.groups) || '' }}
 
       - name: Show failed tests
@@ -68,7 +69,7 @@ jobs:
                   msg = "no message" if exc is None else (exc.findtext("message") or exc.get("class") or "").strip()
                   msg = " ".join(msg.split())[:600].replace("%", "%25").replace("\r", "").replace("\n", " ")
                   title = (m.get("description") or m.get("name")).replace(",", " ").replace(":", " -")
-                  print(f"::error title={title}::{m.get('name')}: {msg}")
+                  print(f"::error title=[${{ matrix.browser }}] {title}::{m.get('name')}: {msg}")
                   failed += 1
           print(f"{failed} failed test method run(s)")
 
@@ -76,7 +77,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: test-report-${{ github.run_number }}
+          name: test-report-${{ matrix.browser }}-${{ github.run_number }}
           path: reports/
           if-no-files-found: warn
           retention-days: 14
@@ -85,7 +86,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: surefire-results-${{ github.run_number }}
+          name: surefire-results-${{ matrix.browser }}-${{ github.run_number }}
           path: target/surefire-reports/
           if-no-files-found: ignore
           retention-days: 14
